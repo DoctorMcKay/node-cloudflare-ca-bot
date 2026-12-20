@@ -5,7 +5,7 @@ const Files = require('./files.js');
 exports.req = function(method, endpoint, data, callback) {
 	let config = Files.getConfig();
 	if (!config.cloudflareApiKey) {
-		process.stderr.write("You must first configure your Cloudflare Origin CA API key using \"cfcabot apikey\"\n");
+		process.stderr.write("You must first configure your Cloudflare API token using \"cfcabot apikey\"\n");
 		process.exit(1);
 	}
 
@@ -21,7 +21,7 @@ exports.req = function(method, endpoint, data, callback) {
 		"port": 443,
 		"path": "/client/v4" + endpoint,
 		"headers": {
-			"X-Auth-User-Service-Key": config.cloudflareApiKey,
+			"Authorization": "Bearer " + config.cloudflareApiKey,
 			"User-Agent": "node.js cfcabot/" + require('../package.json').version,
 			"Content-Type": "application/json",
 			"Content-Length": Buffer.byteLength(body)
